@@ -34,7 +34,7 @@ with modern Python and AI technologies.
 
 | Day | Topics | Exercises |
 |---|---|---|
-| Day 01 | Variables, type hints, conditionals, lists, loops | [View Exercises](./day-01-python/README.md) |
+| Day 01 | Variables, type hints, conditionals, lists, loops, API retries | [View Exercises](./day-01-python/README.md) |
 
 Each exercise includes:
 - A practical problem statement
