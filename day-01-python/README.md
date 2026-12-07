@@ -9,6 +9,7 @@ Part of my AI & API Solutions Engineer career transition. These exercises build 
 | 01 | [API Service Information](#01-api-service-information) | [View code](01_api_service_info.py) | Variables, type hints, strings |
 | 02 | [HTTP Status Classifier](#02-http-status-classifier) | [View code](02_http_status_classifier.py) | Conditions, chained comparisons |
 | 03 | [HTTP Status Analyzer](#03-http-status-analyzer) | [View code](03_http_status_analyzer.py) | Lists, loops, counters |
+| 04 | [API Retry Mechanism](#04-api-retry-mechanism) | [View code](04_api_retry_mechanism.py) | While loops, break, while...else |
 
 ## 01. API Service Information
 
@@ -61,6 +62,35 @@ Server errors: 2
 
 [Python solution](03_http_status_analyzer.py)
 
+## 04. API Retry Mechanism
+
+**Problem:** Simulate successive responses from an Order Management API. Retry failed requests up to three attempts, stop immediately on HTTP 200, print retry messages only when another attempt remains, and report exhaustion using `while...else`.
+
+**Input:** `[503, 503, 200]`
+
+**Expected output:**
+
+```text
+Calling Order Management API
+Attempt 1: HTTP 503
+Request failed. Retrying...
+Attempt 2: HTTP 503
+Request failed. Retrying...
+Attempt 3: HTTP 200
+API request successful!
+```
+
+| Test input | Expected result |
+|---|---|
+| `[200, 503, 503]` | Success on attempt 1 |
+| `[503, 200, 503]` | Success on attempt 2 |
+| `[503, 503, 200]` | Success on attempt 3 |
+| `[503, 503, 503]` | Maximum attempts reached |
+
+The loop's `else` runs when the condition becomes false normally, but is skipped when `break` executes. This simulation assumes enough status codes for the configured maximum attempts; production retries also require retryable-error classification, backoff and idempotency considerations.
+
+[Python solution](04_api_retry_mechanism.py)
+
 ## Syntax notes: iteration
 
 ```python
@@ -84,8 +114,9 @@ Requires Python 3.9+; no third-party dependencies.
 python 01_api_service_info.py
 python 02_http_status_classifier.py
 python 03_http_status_analyzer.py
+python 04_api_retry_mechanism.py
 ```
 
 ## Learning status
 
-Exercises 1–3 completed in practice. Solutions are lightly cleaned up for readability; Exercise 1 includes the previously missing seconds conversion. Exercise 4 (while-loop API retry simulation) is next and is not included as completed.
+Exercises 1–4 completed in practice. Solutions are lightly cleaned up for readability. Exercise 1 includes the seconds conversion; Exercise 4 uses a refactored while loop with early termination and retry exhaustion handling. Next topic: dictionaries.
